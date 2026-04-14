@@ -1,0 +1,25 @@
+import { JSX } from "react";
+import { UserExperience } from "./UserExperience";
+
+export function DisplayUserExperience(props: {
+  userExperience: UserExperience | undefined;
+  heading: string;
+}): JSX.Element {
+  return (
+    <>
+      {props.userExperience ? (
+        <>
+          <h3>{props.heading}</h3>
+          <h4>ID: {props.userExperience.user_ID}</h4>
+          <h4>ID: {props.userExperience.description}</h4>
+          <h4>ID: {props.userExperience.years_of_experience}</h4>
+          <h4>ID: {props.userExperience.experience_types?.technical_skills}</h4>
+          <h4>ID: {props.userExperience.experience_types?.soft_skills}</h4>
+          <h4>ID: {props.userExperience.experience_types?.awards}</h4>
+        </>
+      ) : (
+        <h3>No user experience to display (yet!)</h3>
+      )}
+    </>
+  );
+}
