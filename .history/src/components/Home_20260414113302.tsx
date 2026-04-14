@@ -1,0 +1,12 @@
+import type { JSX } from "react";
+
+function Home(): JSX.Element {
+  return (
+    <>
+      <h2>Welcome to our Active Portfolio App!</h2>
+      <a href="http://localhost:1339/userExperiences"
+    </>
+  );
+}
+
+export default Home;
