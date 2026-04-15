@@ -1,0 +1,5 @@
+.navigation-links {
+  display: flex;
+  width: fit-content;
+  overflow: hidden;
+}

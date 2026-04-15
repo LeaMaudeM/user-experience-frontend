@@ -1,0 +1,8 @@
+.header {
+  width: 110%;
+}
+
+.navigation-links {
+  display: flex;
+  align-items: center;
+}

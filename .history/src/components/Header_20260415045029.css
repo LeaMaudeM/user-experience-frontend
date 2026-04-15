@@ -1,0 +1,15 @@
+.header {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.navigation-links {
+  display: flex;
+  width: fit-content;
+  overflow: hidden;
+}
+
+.nav-button.active {
+  background-color: hotpink;
+}

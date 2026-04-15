@@ -1,0 +1,13 @@
+.header {
+  width: 100%;
+}
+
+.navigation-links {
+  display: flex;
+  width: 100%;
+}
+
+.navigation-links a {
+  flex: 1;
+  text-align: center;
+}
