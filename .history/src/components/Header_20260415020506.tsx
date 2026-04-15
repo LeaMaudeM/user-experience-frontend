@@ -1,0 +1,19 @@
+import type { JSX } from "react";
+import { Link } from "react-router-dom";
+import { NavButton } from "./NavButton";
+
+function Header(): JSX.Element {
+  return (
+    <div>
+      <div>
+        <NavButton to="/" label="Visit Home" />
+        <NavButton to="/add">Add a New User Experience</NavButton>
+        <NavButton to="/all">Get All User Experiences</NavButton>
+        <NavButton to="/single">Get a Single User Experience</NavButton>
+        <NavButton to="/update">Update a User Experience</NavButton>
+      </div>
+    </div>
+  );
+}
+
+export default Header;

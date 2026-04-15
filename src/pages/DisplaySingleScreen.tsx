@@ -1,9 +1,10 @@
 import type { JSX } from "react";
+import { SingleUserExperience } from "../components/SingleUserExperience";
 
 function DisplaySingleScreen(): JSX.Element {
   return (
     <>
-      <h2>This is the Display Single User Experience page!!</h2>
+      <SingleUserExperience />
     </>
   );
 }

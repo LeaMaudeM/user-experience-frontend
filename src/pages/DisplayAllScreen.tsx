@@ -1,9 +1,10 @@
 import type { JSX } from "react";
+import { AllUserExperiences } from "../components/AllUserExperiences";
 
 function DisplayAllScreen(): JSX.Element {
   return (
     <>
-      <h2>This is the Display All User Experiences page!!</h2>
+      <AllUserExperiences />
     </>
   );
 }

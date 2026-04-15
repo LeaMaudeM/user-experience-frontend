@@ -1,9 +1,10 @@
 import type { JSX } from "react";
+import { AddUserExperience } from "../components/AddUserExperience";
 
 function AddScreen(): JSX.Element {
   return (
     <>
-      <h2>This is the Add User Experience page!!</h2>
+      <AddUserExperience />
     </>
   );
 }
