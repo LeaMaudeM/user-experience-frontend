@@ -2,6 +2,7 @@ import type { JSX } from "react";
 import { useState } from "react";
 import type { UserExperience } from "./UserExperience.tsx";
 import { ListUserExperiences } from "./ListUserExperiences.tsx";
+import "./AllUserExperiences.css";
 
 export function AllUserExperiences(): JSX.Element {
   const [userExperiences, setUserExperiences] = useState<UserExperience[]>([]);
@@ -16,10 +17,10 @@ export function AllUserExperiences(): JSX.Element {
 
   return (
     <div>
-      <button onClick={callGetAllUserExperiences}>
+      <ListUserExperiences userExperiences={userExperiences} />
+      <button className="read-all-btn" onClick={callGetAllUserExperiences}>
         Get All User Experiences
       </button>
-      <ListUserExperiences userExperiences={userExperiences} />
     </div>
   );
 }
