@@ -1,0 +1,18 @@
+import type { JSX } from "react";
+import { Link } from "react-router-dom";
+
+function Header(): JSX.Element {
+  return (
+    <div>
+      <div>
+        <Link to="/">Visit Home</Link>
+        <Link to="/">Visit Home</Link>
+        <Link to="/">Visit Home</Link>
+        <Link to="/">Visit Home</Link>
+        <Link to="/">Visit Home</Link>
+      </div>
+    </div>
+  );
+}
+
+export default Header;
