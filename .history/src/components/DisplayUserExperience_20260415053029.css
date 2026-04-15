@@ -1,0 +1,12 @@
+.result-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.display-h3 {
+}
+
+.display-h4 {
+}

@@ -1,0 +1,16 @@
+.label {
+  color: black;
+  width: 300px;
+}
+
+.input {
+  width: 300px;
+  padding: 8px 12px;
+  border: 10x solid #ccc;
+  font-size: 1rem;
+}
+
+.add-form {
+  display: flex;
+  align-items: center;
+}

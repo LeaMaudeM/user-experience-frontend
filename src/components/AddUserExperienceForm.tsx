@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { JSX, SubmitEvent } from "react";
 import type { UserExperience } from "./UserExperience";
+import "./AddUserExperienceForm.css";
 
 export function AddUserExperienceForm({
   setAdded,
@@ -47,42 +48,83 @@ export function AddUserExperienceForm({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="name">User ID</label>
-      <input type="text" placeholder="UserID..." ref={idRef} required />
-
-      <label htmlFor="type">Description</label>
+    <form className="add-form" onSubmit={handleSubmit}>
+      <label className="label" htmlFor="name">
+        User ID:
+      </label>
       <input
+        className="input"
+        type="text"
+        placeholder="UserID..."
+        ref={idRef}
+        required
+      />
+
+      <label className="label" htmlFor="type">
+        Description:
+      </label>
+      <input
+        className="input"
         type="text"
         placeholder="Description..."
         ref={descriptionRef}
         required
       />
 
-      <label htmlFor="type">Years of Experience</label>
+      <label className="label" htmlFor="type">
+        Years of Experience:
+      </label>
       <input
+        className="input"
         type="text"
         placeholder="Years of Experience..."
         ref={yearsOfExperienceRef}
         required
       />
 
-      <label htmlFor="type">Technical Skills</label>
+      <label className="label" htmlFor="type">
+        Technical Skills:
+      </label>
       <input
+        className="input"
         type="text"
         placeholder="Technical Skills..."
         ref={technicalSkillsRef}
       />
 
-      <label htmlFor="type">Soft Skills</label>
-      <input type="text" placeholder="Soft Skills..." ref={softSkillsRef} />
+      <label className="label" htmlFor="type">
+        Soft Skills:
+      </label>
+      <input
+        className="input"
+        type="text"
+        placeholder="Soft Skills..."
+        ref={softSkillsRef}
+      />
 
-      <label htmlFor="type">Awards</label>
-      <input type="text" placeholder="Awards..." ref={awardsRef} />
+      <label className="label" htmlFor="type">
+        Awards:
+      </label>
+      <input
+        className="input"
+        type="text"
+        placeholder="Awards..."
+        ref={awardsRef}
+      />
 
-      <label htmlFor="type">Hobbies</label>
-      <input type="text" placeholder="Hobbies..." ref={hobbiesRef} />
-      <button type="submit"> Add User Experience</button>
+      <label className="label" htmlFor="type">
+        Hobbies:
+      </label>
+      <input
+        className="input"
+        type="text"
+        placeholder="Hobbies..."
+        ref={hobbiesRef}
+      />
+      <button className="add-btn" type="submit">
+        {" "}
+        Add User Experience
+      </button>
     </form>
   );
 }

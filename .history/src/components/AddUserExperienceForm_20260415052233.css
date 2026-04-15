@@ -1,0 +1,25 @@
+.label {
+  color: black;
+  width: 300px;
+  margin: 10px;
+}
+
+.input {
+  width: 300px;
+  padding: 8px 12px;
+  border: 10x solid #ccc;
+  font-size: 10px;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px;
+}
+
+.add-btn {
+  margin-top: 20px;
+  width: 325px;
+  background-color: #5b744b;
+}
