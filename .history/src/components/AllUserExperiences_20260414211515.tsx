@@ -1,0 +1,23 @@
+import type { JSX } from "react";
+import { useState } from "react";
+import type { UserExperience } from "./UserExperience.tsx";
+import { ListUserExperiences } from "./ListUserExperiences.tsx";
+
+export function AllPokemons(): JSX.Element {
+  const [pokemons, setPokemons] = useState<UserExperience[]>([]);
+
+  const callGetAllPokemons = async () => {
+    const response = await fetch("http://localhost:1339/pokemon/all", {
+      method: "GET",
+    });
+    const result = await response.json();
+    setPokemons(result);
+  };
+
+  return (
+    <div>
+      <button onClick={callGetAllPokemons}>Get All Pokemons</button>
+      <ListPokemons pokemons={pokemons} />
+    </div>
+  );
+}
