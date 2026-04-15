@@ -1,0 +1,86 @@
+import { useRef } from "react";
+import type { JSX, SubmitEvent } from "react";
+import type { UserExperience } from "./UserExperience";
+
+export function AddUserExperienceForm({
+  setAdded,
+}: {
+  setAdded: (val: UserExperience) => void;
+}): JSX.Element {
+  const idRef = useRef<HTMLInputElement>(null);
+  const descriptionRef = useRef<HTMLInputElement>(null);
+  const yearsOfExperienceRef = useRef<HTMLInputElement>(null);
+  const technicalSkillsRef = useRef<HTMLInputElement>(null);
+  const softSkillsRef = useRef<HTMLInputElement>(null);
+  const awardsRef = useRef<HTMLInputElement>(null);
+  const hobbiesRef = useRef<HTMLInputElement>(null);
+
+  const handleSubmit = async (event: SubmitEvent) => {
+    event.preventDefault();
+
+    const response = await fetch("http://localhost:1339/userExperiences", {
+      method: "POST",
+      body: JSON.stringify({
+        id: Number(idRef.current?.value), // MUST be number
+        description: descriptionRef.current?.value,
+        yearsOfExperience: parseInt(yearsOfExperienceRef.current?.value || "0"),
+        technical_skills: technicalSkillsRef.current?.value || "",
+        soft_skills: softSkillsRef.current?.value || "",
+        awards: awardsRef.current?.value || "",
+        hobbies: hobbiesRef.current?.value || "",
+      }),
+      headers: {
+        "Content-Type": "application/json; charset=UTF-8",
+      },
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Backend error:", errorText);
+      return;
+    }
+
+    const result = await response.json();
+    setAdded(result);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="name">User ID</label>
+      <input type="text" placeholder="UserID..." ref={idRef} required />
+
+      <label htmlFor="type">Description</label>
+      <input
+        type="text"
+        placeholder="Description..."
+        ref={descriptionRef}
+        required
+      />
+
+      <label htmlFor="type">Years of Experience</label>
+      <input
+        type="text"
+        placeholder="Years of Experience..."
+        ref={yearsOfExperienceRef}
+        required
+      />
+
+      <label htmlFor="type">Technical Skills</label>
+      <input
+        type="text"
+        placeholder="Technical Skills..."
+        ref={technicalSkillsRef}
+      />
+
+      <label htmlFor="type">Soft Skills</label>
+      <input type="text" placeholder="Soft Skills..." ref={softSkillsRef} />
+
+      <label htmlFor="type">Awards</label>
+      <input type="text" placeholder="Awards..." ref={awardsRef} />
+
+      <label htmlFor="type">Hobbies</label>
+      <input type="text" placeholder="Hobbies..." ref={hobbiesRef} />
+      <button type="submit"> Add User Experience</button>
+    </form>
+  );
+}

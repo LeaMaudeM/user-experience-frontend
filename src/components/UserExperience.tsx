@@ -1,8 +1,8 @@
 interface ExperienceTypes {
   technical_skills?: string[];
   soft_skills?: string[];
-  hobbies?: string[];
   awards?: string[];
+  hobbies?: string[];
 }
 export interface UserExperience {
   user_ID: number;

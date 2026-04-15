@@ -1,0 +1,16 @@
+import { useState } from "react";
+import type { JSX } from "react";
+import { AddUserExperienceForm } from "./AddUserExperienceForm";
+import { DisplayUserExperience } from "./DisplayUserExperience";
+import type { UserExperience } from "./UserExperience";
+
+export function AddUserExperience(): JSX.Element {
+  const [added, setAdded] = useState<UserExperience>();
+
+  return (
+    <>
+      <AddUserExperienceForm setAdded={setAdded} />
+      <DisplayUserExperience pokemon={added} />
+    </>
+  );
+}
