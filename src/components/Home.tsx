@@ -2,6 +2,7 @@ import type { JSX } from "react";
 import { SingleUserExperience } from "./SingleUserExperience";
 import { AllUserExperiences } from "./AllUserExperiences";
 import { AddUserExperience } from "./AddUserExperience";
+import { UpdateUserExperience } from "./UpdateUserExperience";
 
 function Home(): JSX.Element {
   return (
@@ -10,6 +11,7 @@ function Home(): JSX.Element {
       <SingleUserExperience />
       <AllUserExperiences />
       <AddUserExperience />
+      <UpdateUserExperience />
     </>
   );
 }

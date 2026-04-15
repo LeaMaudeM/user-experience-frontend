@@ -13,6 +13,7 @@ export function ListUserExperiences({
       <div>
         {userExperiences.map((userExperience) => (
           <div key={userExperience.user_ID}>
+            {userExperience.user_ID}
             {userExperience.description}
             Years of Experience: {userExperience.years_of_experience}
             Technical Skills:{" "}
