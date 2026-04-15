@@ -1,10 +1,11 @@
 import type { JSX } from "react";
+import "./Footer.css";
 
 function Footer(): JSX.Element {
   return (
-    <>
-      <h2>Copyright © 2026 Léa-Maude Montpetit. All rights reserved</h2>
-    </>
+    <footer className="footer">
+      Copyright © 2026 Léa-Maude Montpetit. All rights reserved.
+    </footer>
   );
 }
 
