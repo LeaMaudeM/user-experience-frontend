@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { JSX, SubmitEvent } from "react";
 import type { UserExperience } from "./UserExperience";
+import "./UpdateUserExperienceForm.css";
 
 export function UpdateUserExperienceForm({
   setUpdated,
@@ -30,21 +31,29 @@ export function UpdateUserExperienceForm({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="oldID">Current ID</label>
+    <form className="update-form" onSubmit={handleSubmit}>
+      <label className="label" htmlFor="oldID">
+        Current ID:
+      </label>
       <input
+        className="input"
         type="text"
         placeholder="Current ID..."
         onChange={(e) => setOldID(e.target.value)}
       />
 
-      <label htmlFor="newID">New ID</label>
+      <label className="label" htmlFor="newID">
+        New ID:
+      </label>
       <input
+        className="input"
         type="text"
         placeholder="New ID..."
         onChange={(e) => setNewID(e.target.value)}
       />
-      <button type="submit">Update User Experience ID</button>
+      <button className="update-btn" type="submit">
+        Update User Experience ID
+      </button>
     </form>
   );
 }
