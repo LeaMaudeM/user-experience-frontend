@@ -1,6 +1,7 @@
 import { useState, type JSX } from "react";
 import { DisplayUserExperience } from "./DisplayUserExperience";
 import type { UserExperience } from "./UserExperience";
+import "./SingleUserExperience.css";
 
 export function SingleUserExperience(): JSX.Element {
   const [userExperience, setUserExperience] = useState<UserExperience>();
@@ -15,15 +16,16 @@ export function SingleUserExperience(): JSX.Element {
   };
 
   return (
-    <>
-      <button onClick={callGetUserExperience}>
-        Get User Experience with ID 2571674
+    <div>
+      <h2 className="header">User Experience with ID 2571674:</h2>
+      <button className="read-one-btn" onClick={callGetUserExperience}>
+        Get User Experience
       </button>
 
       <DisplayUserExperience
         userExperience={userExperience}
         heading="The retrieved user experience is :"
       />
-    </>
+    </div>
   );
 }
