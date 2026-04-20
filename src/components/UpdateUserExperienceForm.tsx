@@ -48,18 +48,18 @@ export function UpdateUserExperienceForm({
 }: {
   setUpdated: (val: UserExperience) => void;
 }): JSX.Element {
-  const [oldID, setOldID] = useState("");
-  const [newID, setNewID] = useState("");
+  const [userId, setUserId] = useState("");
+  const [newYOE, setNewYOE] = useState("");
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
 
     const response = await fetch(
-      `http://localhost:1339/userExperiences/${oldID}`,
+      `http://localhost:1339/userExperiences/${userId}`,
       {
         method: "PUT",
         body: JSON.stringify({
-          new_id: Number(newID),
+          new_yoe: Number(newYOE),
         }),
         headers: {
           "Content-Type": "application/json; charset=UTF-8",
@@ -72,27 +72,25 @@ export function UpdateUserExperienceForm({
 
   return (
     <form className="update-form" onSubmit={handleSubmit}>
-      <label className="label" htmlFor="oldID">
-        Current ID:
-      </label>
+      <label className="label">User Experience ID:</label>
       <input
         className="input"
         type="text"
-        placeholder="Current ID..."
-        onChange={(e) => setOldID(e.target.value)}
+        placeholder="User Experience ID..."
+        onChange={(e) => setUserId(e.target.value)}
       />
 
-      <label className="label" htmlFor="newID">
-        New ID:
+      <label className="label" htmlFor="newYOE">
+        New Years Of Experience:
       </label>
       <input
         className="input"
         type="text"
-        placeholder="New ID..."
-        onChange={(e) => setNewID(e.target.value)}
+        placeholder="New Years Of Experience..."
+        onChange={(e) => setNewYOE(e.target.value)}
       />
       <button className="update-btn" type="submit">
-        Update User Experience ID
+        Update User Experience (Years Of Experience)
       </button>
     </form>
   );
