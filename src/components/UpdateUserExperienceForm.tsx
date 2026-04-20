@@ -50,6 +50,7 @@ export function UpdateUserExperienceForm({
 }): JSX.Element {
   const [userId, setUserId] = useState("");
   const [newYOE, setNewYOE] = useState("");
+  const [newDescription, setNewDescription] = useState("");
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
@@ -59,6 +60,7 @@ export function UpdateUserExperienceForm({
       {
         method: "PUT",
         body: JSON.stringify({
+          new_description: newDescription,
           new_yoe: Number(newYOE),
         }),
         headers: {
@@ -80,17 +82,23 @@ export function UpdateUserExperienceForm({
         onChange={(e) => setUserId(e.target.value)}
       />
 
-      <label className="label" htmlFor="newYOE">
-        New Years Of Experience:
-      </label>
+      <label className="label">New Description:</label>
       <input
         className="input"
         type="text"
-        placeholder="New Years Of Experience..."
+        placeholder="New Description..."
+        onChange={(e) => setNewDescription(e.target.value)}
+      />
+
+      <label className="label">New Years Of Experience:</label>
+      <input
+        className="input"
+        type="text"
+        placeholder="New Year(s) Of Experience..."
         onChange={(e) => setNewYOE(e.target.value)}
       />
       <button className="update-btn" type="submit">
-        Update User Experience (Years Of Experience)
+        Update User Experience
       </button>
     </form>
   );
