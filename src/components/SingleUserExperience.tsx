@@ -32,11 +32,12 @@ import "./SingleUserExperience.css";
  * or if the response cannot be parsed as JSON.
  */
 export function SingleUserExperience(): JSX.Element {
+  const [id, setId] = useState<string>();
   const [userExperience, setUserExperience] = useState<UserExperience>();
 
   const callGetUserExperience = async () => {
     const response = await fetch(
-      "http://localhost:1339/userExperiences/2571674",
+      `http://localhost:1339/userExperiences/${id}`,
       { method: "GET" },
     );
     const result = await response.json();
@@ -44,8 +45,18 @@ export function SingleUserExperience(): JSX.Element {
   };
 
   return (
-    <div>
-      <h2 className="header">User Experience with ID 2571674:</h2>
+    <div className="find-one-div">
+      <label htmlFor="ID" className="label">
+        User Experience ID:
+      </label>
+      <input
+        type="text"
+        placeholder="User Experience ID..."
+        id="ID"
+        className="input"
+        value={id}
+        onChange={(e) => setId(e.target.value)}
+      />
       <button className="read-one-btn" onClick={callGetUserExperience}>
         Get User Experience
       </button>
