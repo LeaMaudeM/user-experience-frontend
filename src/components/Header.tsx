@@ -31,6 +31,7 @@ function Header(): JSX.Element {
         <NavButton to="/all" label="Get All UEs" />
         <NavButton to="/single" label="Get a Single UE" />
         <NavButton to="/update" label="Update a UE" />
+        <NavButton to="/delete" label="Delete a UE" />
       </div>
     </div>
   );

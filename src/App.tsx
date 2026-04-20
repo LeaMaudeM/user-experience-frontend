@@ -6,6 +6,7 @@ import DisplayAllScreen from "./pages/DisplayAllScreen";
 import DisplaySingleScreen from "./pages/DisplaySingleScreen";
 import UpdateScreen from "./pages/UpdateScreen";
 import MainLayout from "./layouts/MainLayout";
+import DeleteScreen from "./pages/DeleteScreen";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="/all" element={<DisplayAllScreen />} />
           <Route path="/single" element={<DisplaySingleScreen />} />
           <Route path="/update" element={<UpdateScreen />} />
+          <Route path="/delete" element={<DeleteScreen />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Route>
       </Routes>
