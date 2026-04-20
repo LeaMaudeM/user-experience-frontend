@@ -3,6 +3,46 @@ import type { JSX, SubmitEvent } from "react";
 import type { UserExperience } from "./UserExperience";
 import "./UpdateUserExperienceForm.css";
 
+/**
+ * @summary
+ * Provides a form to update the ID of an existing user experience.
+ *
+ * @description
+ * This component allows the user to update the identifier of an existing
+ * {@link UserExperience} by sending a PUT request to the backend API.
+ *
+ * The form collects the current ID and the new ID, then submits the update
+ * request. Once the backend responds, the updated user experience is passed
+ * to the parent component via the `setUpdated` callback.
+ *
+ * The component uses local state to manage form input values.
+ *
+ * @remarks
+ * - The current ID (`oldID`) determines which record will be updated.
+ * - The new ID (`newID`) is sent in the request body as `new_id`.
+ * - Input values are stored as strings and converted when needed.
+ * - The component assumes the backend returns a valid UserExperience object.
+ * - No explicit error handling is implemented for failed requests.
+ *
+ * @param {{
+ *   setUpdated: (val: UserExperience) => void;
+ * }} props
+ * The component props.
+ *
+ * @param {(val: UserExperience) => void} props.setUpdated
+ * Callback function used to update the parent component with the
+ * modified UserExperience returned by the backend.
+ *
+ * @returns {JSX.Element}
+ * A form element containing:
+ * - Input for the current user experience ID
+ * - Input for the new ID
+ * - Submit button to trigger the update request
+ *
+ * @throws {Error}
+ * May throw or propagate errors if the network request fails
+ * or if the response cannot be parsed as JSON.
+ */
 export function UpdateUserExperienceForm({
   setUpdated,
 }: {

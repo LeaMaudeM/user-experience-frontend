@@ -3,6 +3,43 @@ import type { JSX, SubmitEvent } from "react";
 import type { UserExperience } from "./UserExperience";
 import "./AddUserExperienceForm.css";
 
+/**
+ * @summary
+ * Renders a form used to create and submit a new UserExperience.
+ *
+ * @description
+ * This component collects user input through multiple form fields and sends
+ * the data to a backend API using a POST request. Upon successful submission,
+ * the newly created UserExperience object is passed to the parent component
+ * via the provided setter function.
+ *
+ * The form uses uncontrolled components via React refs to access input values.
+ *
+ * @remarks
+ * - All required fields must be filled before submission.
+ * - Optional fields default to "None" if left empty.
+ * - The form prevents default browser submission behavior.
+ * - Data is sent as JSON to a backend endpoint.
+ * - The component assumes the backend returns a valid UserExperience object.
+ *
+ * @param {{
+ *   setAdded: (val: UserExperience) => void;
+ * }} props
+ * The component props.
+ *
+ * @param {(val: UserExperience) => void} props.setAdded
+ * Callback function used to update the parent component's state
+ * with the newly created UserExperience.
+ *
+ * @returns {JSX.Element}
+ * A form element containing input fields and a submit button.
+ *
+ * @throws {TypeError}
+ * May throw if input values cannot be properly converted (e.g., invalid number parsing).
+ *
+ * @throws {Error}
+ * Logs an error if the backend response is not successful (response.ok is false).
+ */
 export function AddUserExperienceForm({
   setAdded,
 }: {
