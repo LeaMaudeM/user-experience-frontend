@@ -1,0 +1,30 @@
+.label {
+  color: black;
+  width: 300px;
+  margin: 10px;
+}
+
+.input {
+  width: 300px;
+  padding: 8px 12px;
+  border: 10x solid #ccc;
+  font-size: 10px;
+}
+
+.delete-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.delete-btn {
+  margin-top: 20px;
+  width: 330px;
+  background-color: #5b744b;
+}
+
+.message {
+  margin-top: 20px;
+  color: black;
+  font-weight: bold;
+}
