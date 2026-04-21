@@ -12,24 +12,19 @@ import type { UserExperience } from "./UserExperience";
  * This component manages the state of an updated {@link UserExperience}.
  * It connects the {@link UpdateUserExperienceForm} component, which handles
  * user input for updating an existing entry, with the
- * {@link DisplayUserExperience} component, which displays the updated result.
+ * {@link DisplayUserExperience} component, which shows the updated result.
  *
- * The updated data is stored in local state and passed down to the display
- * component once the update operation is completed.
+ * The updated data is stored in state and passed to the display component
+ * after the update is completed.
  *
  * @remarks
- * - The state is initially undefined until an update occurs.
- * - The form component is responsible for sending update data and triggering state changes.
+ * - The form component sends update data and updates the state.
  * - The display component must handle undefined values safely.
- * - This component follows React’s unidirectional data flow pattern.
  *
  * @returns {JSX.Element}
  * A fragment containing:
- * - A form for updating a user experience
+ * - A form to update a user experience
  * - A display component showing the updated result
- *
- * @throws {TypeError}
- * May throw if the updated data does not conform to the {@link UserExperience} structure.
  */
 export function UpdateUserExperience(): JSX.Element {
   const [updated, setUpdated] = useState<UserExperience>();

@@ -6,29 +6,22 @@ import type { UserExperience } from "./UserExperience";
 
 /**
  * @summary
- * Acts as a container component that manages the creation and display
- * of a user experience.
+ * Acts as a container component that manages creating and displaying
+ * a user experience.
  *
  * @description
- * This component maintains the state of a {@link UserExperience} object
- * created through user input. It connects two child components:
- * - {@link AddUserExperienceForm}, which collects and submits user data
- * - {@link DisplayUserExperience}, which renders the resulting data
- *
- * The component follows React’s unidirectional data flow:
- * data is updated via a state setter function and passed down as props.
+ * This component displays a {@link UserExperience} object created from user input.
+ * It connects two child components:
+ * - {@link AddUserExperienceForm}, which collects user input and sends it up
+ * - {@link DisplayUserExperience}, which shows the saved data
  *
  * @remarks
- * - The state is initially undefined until a user experience is created.
- * - The form component updates the state using the provided setter function.
+ * - The state starts as undefined until a user experience is created.
+ * - The form component updates the state using the setter function.
  * - The display component must handle undefined values safely.
  *
  * @returns {JSX.Element}
  * A React fragment containing the form and display components.
- *
- * @throws {TypeError}
- * May propagate errors if invalid or improperly structured
- * {@link UserExperience} data is provided by child components.
  */
 export function AddUserExperience(): JSX.Element {
   const [added, setAdded] = useState<UserExperience>();

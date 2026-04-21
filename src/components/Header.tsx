@@ -7,20 +7,18 @@ import "./Header.css";
  * Renders the header section with navigation links for the application.
  *
  * @description
- * This component displays a set of navigation buttons that allow users
- * to access different pages of the application, such as viewing, adding,
- * retrieving, or updating user experiences.
+ * This component shows a set of navigation buttons that let users move
+ * between different pages of the application, such as adding, viewing,
+ * updating, or deleting user experiences.
  *
- * Each navigation option is implemented using the {@link NavButton} component,
- * which handles routing to the specified path.
+ * It uses the {@link NavButton} component for each navigation link.
  *
  * @remarks
- * - The component is static and does not use props or state.
- * - Navigation paths are hardcoded.
- * - Styling is applied through an external CSS file.
+ * - The component is static.
+ * - Navigation routes are hardcoded.
  *
  * @returns {JSX.Element}
- * A header container with navigation buttons linking to different routes.
+ * A header container with navigation buttons for different routes.
  */
 function Header(): JSX.Element {
   return (

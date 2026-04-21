@@ -25,20 +25,15 @@ const activeButtonStyle: CSSProperties = {
 
 /**
  * @summary
- * Renders a navigation button that links to a specific route.
+ * Renders a navigation button that links to a route.
  *
  * @description
- * This component creates a styled button wrapped inside a navigation link.
- * It uses routing utilities to determine whether the current URL matches
- * the target path and conditionally applies styling to indicate the active route.
- *
- * The button visually changes when the route matches the current location.
+ * This component creates a styled button inside a React Router link.
+ * It checks if the current URL matches the target route and changes the style
+ * to show which page is active.
  *
  * @remarks
- * - Uses `useResolvedPath` to resolve the target route.
- * - Uses `useMatch` to check if the current route matches the target path.
- * - Applies `activeButtonStyle` when the route is active, otherwise `buttonStyle`.
- * - Relies on React Router for navigation behavior.
+ * - Applies `activeButtonStyle` when active, otherwise `buttonStyle`.
  *
  * @param {{
  *   to: string;
@@ -47,16 +42,13 @@ const activeButtonStyle: CSSProperties = {
  * The component props.
  *
  * @param {string} props.to
- * The target route path to navigate to when the button is clicked.
+ * The route path to navigate to when clicking the button.
  *
  * @param {string} props.label
- * The text displayed inside the button.
+ * The text shown inside the button.
  *
  * @returns {JSX.Element}
- * A navigation link containing a styled button that routes to the specified path.
- *
- * @throws {Error}
- * May throw if routing context is not available (e.g., component not used within a router).
+ * A navigation link with a styled button that routes to a page.
  */
 export function NavButton(props: { to: string; label: string }): JSX.Element {
   const resolved = useResolvedPath(props.to);

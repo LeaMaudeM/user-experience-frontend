@@ -6,16 +6,14 @@ import "./Footer.css";
  * Renders the footer section of the application.
  *
  * @description
- * This component displays a static footer containing copyright
- * information for the application. It is intended to be placed
- * at the bottom of the page layout.
+ * This component displays a footer with copyright information (NEVER changes).
+ * It is meant to be placed at the bottom of the page.
  *
  * @remarks
- * - The content is static and does not depend on props or state.
- * - Styling is applied via the associated CSS file.
+ * - The content is static.
  *
  * @returns {JSX.Element}
- * A footer element displaying copyright information.
+ * A footer element containing copyright information.
  */
 function Footer(): JSX.Element {
   return (

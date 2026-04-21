@@ -9,27 +9,23 @@ import "./AllUserExperiences.css";
  * Displays and retrieves all user experiences from the backend.
  *
  * @description
- * This component manages a collection of {@link UserExperience} objects.
- * It provides a button that, when clicked, triggers a request to a backend API
- * to fetch all stored user experiences.
+ * This component manages a list of {@link UserExperience} objects.
+ * It includes a button that, when clicked, sends a request to the backend
+ * to fetch all user experiences.
  *
- * The retrieved data is stored in component state and passed to the
- * {@link ListUserExperiences} component for rendering.
+ * The data is stored in state and passed to the
+ * {@link ListUserExperiences} component for display.
  *
  * @remarks
- * - Initially, the list of user experiences is empty.
- * - Data is fetched only when the user clicks the button.
+ * - The list starts empty.
+ * - Data is only fetched when the button is clicked.
  * - The component assumes the backend returns a valid array of UserExperience objects.
- * - No error handling is explicitly implemented for failed requests.
+ * - No built-in error handling is included for failed requests.
  *
  * @returns {JSX.Element}
- * A container including:
- * - A list displaying all user experiences
- * - A button to trigger data retrieval from the backend
- *
- * @throws {Error}
- * May throw or propagate errors if the network request fails
- * or if the response cannot be parsed as JSON.
+ * A container that includes:
+ * - A list of user experiences
+ * - A button to load all user experiences from the backend
  */
 export function AllUserExperiences(): JSX.Element {
   const [userExperiences, setUserExperiences] = useState<UserExperience[]>([]);

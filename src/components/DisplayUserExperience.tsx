@@ -4,20 +4,16 @@ import "./DisplayUserExperience.css";
 
 /**
  * @summary
- * Displays a single user experience or a fallback message if none is provided.
+ * Displays a single user experience or a generic message if none is provided.
  *
  * @description
- * This component receives a {@link UserExperience} object and renders its
- * properties in a structured format. If no user experience is provided
- * (i.e., the value is undefined), a default message is displayed instead.
- *
- * The component uses conditional rendering to determine whether to show
- * the user experience details or the fallback message.
+ * This component receives a {@link UserExperience} object and shows its
+ * details in a structured format. If no user experience is provided,
+ * a default message is displayed instead.
  *
  * @remarks
- * - The component safely accesses nested properties using optional chaining.
- * - It assumes the structure of UserExperience matches the expected schema.
- * - If `userExperience` is undefined, no detailed data is rendered.
+ * - Assumes the UserExperience object follows the expected structure.
+ * - If `userExperience` is undefined, only the generic message is shown.
  *
  * @param {{
  *   userExperience: UserExperience | undefined;
@@ -26,19 +22,15 @@ import "./DisplayUserExperience.css";
  * The component props.
  *
  * @param {UserExperience | undefined} props.userExperience
- * The user experience object to display. If undefined, a fallback message is shown.
+ * The user experience to display. If undefined, a generic message is shown.
  *
  * @param {string} props.heading
- * A heading displayed above the user experience details when data is available.
+ * A title shown above the user experience details when data exists.
  *
  * @returns {JSX.Element}
  * A container displaying either:
- * - The formatted user experience details
- * - A message indicating no data is available
- *
- * @throws {TypeError}
- * May throw if the provided userExperience object does not match
- * the expected structure.
+ * - The user experience details
+ * - A generic message if no data is available
  */
 export function DisplayUserExperience(props: {
   userExperience: UserExperience | undefined;

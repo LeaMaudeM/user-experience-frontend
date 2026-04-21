@@ -7,19 +7,14 @@ import "./ListUserExperiences.css";
  * Renders a list of user experiences.
  *
  * @description
- * This component receives an array of {@link UserExperience} objects and
- * displays each one as a formatted list item. Each entry summarizes the
- * user's description, years of experience, and associated experience types
- * such as technical skills, soft skills, awards, and hobbies.
- *
- * The component uses the `map` function to iterate over the array and
- * dynamically generate list elements.
+ * This component takes an array of {@link UserExperience} objects and displays
+ * each one in a readable format. It shows the description, years of experience,
+ * and optional details like technical skills, soft skills, awards, and hobbies.
  *
  * @remarks
- * - Each list item uses `user_ID` as a unique key.
- * - Optional chaining is used to safely access nested properties.
- * - Default values ("None") are displayed when optional fields are missing.
- * - If the array is empty, only the header will be displayed.
+ * - Each item uses `user_ID` as a unique key.
+ * - Missing optional fields are shown as "None".
+ * - If the array is empty, only the title is displayed.
  *
  * @param {{
  *   userExperiences: UserExperience[];
@@ -27,14 +22,10 @@ import "./ListUserExperiences.css";
  * The component props.
  *
  * @param {UserExperience[]} props.userExperiences
- * An array of user experience objects to be displayed.
+ * The list of user experiences to display.
  *
  * @returns {JSX.Element}
- * A fragment containing a heading and a list of formatted user experiences.
- *
- * @throws {TypeError}
- * May throw if the provided array contains improperly structured
- * {@link UserExperience} objects.
+ * A fragment containing a title and a list of user experiences.
  */
 export function ListUserExperiences({
   userExperiences,

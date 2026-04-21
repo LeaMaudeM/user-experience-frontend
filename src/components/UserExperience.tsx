@@ -3,14 +3,13 @@
  * Represents categorized skill and interest information for a user experience.
  *
  * @description
- * This interface groups optional arrays of descriptive attributes related to
- * a user's experience, including technical skills, soft skills, awards, and hobbies.
- * Each property is optional and may be omitted if no data is available.
+ * This interface groups optional information about a user's experience,
+ * such as technical skills, soft skills, awards, and hobbies.
  *
  * @remarks
- * - All fields are optional and may be undefined.
- * - Each field, when present, is an array of strings.
- * - Used as a nested structure within {@link UserExperience}.
+ * - All fields are optional.
+ * - Each field, when provided, is an array of strings.
+ * - Used inside {@link UserExperience}.
  */
 interface ExperienceTypes {
   technical_skills?: string[];
@@ -21,30 +20,30 @@ interface ExperienceTypes {
 
 /**
  * @summary
- * Represents a complete user experience entry.
+ * Represents a full user experience entry.
  *
  * @description
- * This interface defines the structure of a user experience object used in the application.
- * It includes a unique identifier, a description, years of experience, and an optional
- * set of categorized experience details stored in {@link ExperienceTypes}.
+ * This interface defines the structure of a user experience object used in the app.
+ * It includes an ID, a description, years of experience, and optional extra details
+ * stored in {@link ExperienceTypes}.
  *
  * @remarks
- * - `user_ID` uniquely identifies the user experience.
- * - `description` provides a textual summary of the experience.
- * - `years_of_experience` stores the total number of years.
- * - `experience_types` is optional and contains categorized skill data.
+ * - `user_ID` is the unique identifier.
+ * - `description` describes the experience.
+ * - `years_of_experience` stores total years.
+ * - `experience_types` is optional and groups extra information.
  *
  * @property {number} user_ID
- * Unique identifier for the user experience.
+ * Unique ID for the user experience.
  *
  * @property {string} description
- * Textual description of the user's experience.
+ * Short description of the experience.
  *
  * @property {number} years_of_experience
  * Total number of years of experience.
  *
  * @property {ExperienceTypes | undefined} [experience_types]
- * Optional categorized experience details such as skills, awards, and hobbies.
+ * Optional grouped details like skills, awards, and hobbies.
  */
 export interface UserExperience {
   user_ID: number;

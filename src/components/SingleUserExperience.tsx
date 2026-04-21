@@ -8,28 +8,21 @@ import "./SingleUserExperience.css";
  * Retrieves and displays a single user experience from the backend.
  *
  * @description
- * This component allows the user to fetch a specific {@link UserExperience}
- * from the backend API using a predefined ID. When the user clicks the button,
- * a GET request is sent, and the retrieved data is stored in component state.
- *
- * The fetched user experience is then passed to the
- * {@link DisplayUserExperience} component for rendering.
+ * This component lets the user enter an ID and fetch a specific
+ * {@link UserExperience} from the backend API. When the button is clicked,
+ * a GET request is sent and the result is stored in state.
  *
  * @remarks
- * - The user experience is initially undefined until fetched.
- * - Data retrieval is triggered manually via a button click.
- * - The component assumes the backend returns a valid UserExperience object.
- * - The ID is currently hardcoded in the request URL.
+ * - The user experience starts as undefined until fetched.
+ * - Data is fetched manually using a button click.
+ * - The component expects the backend to return a valid UserExperience object.
+ * - The ID is entered by the user through an input field.
  *
  * @returns {JSX.Element}
- * A container including:
- * - A heading indicating the requested user experience
+ * A container that includes:
+ * - An input field for the user experience ID
  * - A button to fetch the data
- * - A display component showing the retrieved result
- *
- * @throws {Error}
- * May throw or propagate errors if the network request fails
- * or if the response cannot be parsed as JSON.
+ * - A component that displays the result
  */
 export function SingleUserExperience(): JSX.Element {
   const [id, setId] = useState<string>();
