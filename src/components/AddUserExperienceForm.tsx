@@ -78,11 +78,11 @@ export function AddUserExperienceForm({
     const result = text ? JSON.parse(text) : {}; // <-- safe parse
 
     if (response.status === 400) {
-      navigate("/usererror", {
+      navigate("/", {
         state: { errorMessage: result?.errorMessage ?? "Unknown error" },
       });
     } else if (response.status === 500) {
-      navigate("/systemerror", {
+      navigate("/", {
         state: { errorMessage: result?.errorMessage ?? "Unknown system error" },
       });
     } else {
