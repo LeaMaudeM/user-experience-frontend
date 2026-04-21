@@ -2,6 +2,7 @@ import { useRef } from "react";
 import type { JSX, SubmitEvent } from "react";
 import type { UserExperience } from "./UserExperience";
 import "./AddUserExperienceForm.css";
+import { useNavigate } from "react-router";
 
 /**
  * @summary
@@ -41,6 +42,8 @@ export function AddUserExperienceForm({
 }: {
   setAdded: (val: UserExperience) => void;
 }): JSX.Element {
+  const navigate = useNavigate();
+
   const idRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLInputElement>(null);
   const yearsOfExperienceRef = useRef<HTMLInputElement>(null);
@@ -70,14 +73,21 @@ export function AddUserExperienceForm({
       },
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Backend error:", errorText);
-      return;
-    }
+    // This --> LOOKED ONLINE!
+    const text = await response.text();
+    const result = text ? JSON.parse(text) : {}; // <-- safe parse
 
-    const result = await response.json();
-    setAdded(result);
+    if (response.status === 400) {
+      navigate("/usererror", {
+        state: { errorMessage: result?.errorMessage ?? "Unknown error" },
+      });
+    } else if (response.status === 500) {
+      navigate("/systemerror", {
+        state: { errorMessage: result?.errorMessage ?? "Unknown system error" },
+      });
+    } else {
+      setAdded(result);
+    }
   };
 
   return (

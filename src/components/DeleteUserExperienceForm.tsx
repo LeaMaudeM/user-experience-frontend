@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { JSX, SubmitEvent } from "react";
 import "./DeleteUserExperienceForm.css";
+import { useNavigate } from "react-router-dom";
 
 /**
  * @summary
@@ -35,6 +36,7 @@ export function DeleteUserExperienceForm({
 }: {
   setDeleted: (val: string) => void;
 }): JSX.Element {
+  const navigate = useNavigate();
   const idRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (event: SubmitEvent) => {
@@ -52,13 +54,20 @@ export function DeleteUserExperienceForm({
     );
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Backend error:", errorText);
+      const error = await response.json();
+      if (response.status === 400) {
+        navigate("/usererror", {
+          state: { errorMessage: error.errorMessage },
+        });
+      } else if (response.status === 500) {
+        navigate("/systemerror", {
+          state: { errorMessage: "Something went wrong with the system." },
+        });
+      }
       return;
     }
 
     const result = await response.text();
-    console.log(result);
     setDeleted(result);
   };
 

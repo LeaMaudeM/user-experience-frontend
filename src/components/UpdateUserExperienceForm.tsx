@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { JSX, SubmitEvent } from "react";
 import type { UserExperience } from "./UserExperience";
 import "./UpdateUserExperienceForm.css";
+import { useNavigate } from "react-router-dom";
 
 /**
  * @summary
@@ -41,6 +42,8 @@ export function UpdateUserExperienceForm({
 }: {
   setUpdated: (val: UserExperience) => void;
 }): JSX.Element {
+  const navigate = useNavigate();
+
   const [userId, setUserId] = useState("");
   const [newYOE, setNewYOE] = useState("");
   const [newDescription, setNewDescription] = useState("");
@@ -61,8 +64,21 @@ export function UpdateUserExperienceForm({
         },
       },
     );
-    const result = await response.json();
-    setUpdated(result);
+    const text = await response.text();
+    const result = text ? JSON.parse(text) : {};
+    if (response.status === 400) {
+      navigate("/usererror", {
+        state: {
+          errorMessage: result?.errorMessage ?? "Unknown error",
+        },
+      });
+    } else if (response.status === 500) {
+      navigate("/systemerror", {
+        state: { errorMessage: result.errorMessage },
+      });
+    } else {
+      setUpdated(result);
+    }
   };
 
   return (

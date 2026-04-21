@@ -7,6 +7,8 @@ import DisplaySingleScreen from "./pages/DisplaySingleScreen";
 import UpdateScreen from "./pages/UpdateScreen";
 import MainLayout from "./layouts/MainLayout";
 import DeleteScreen from "./pages/DeleteScreen";
+import SystemError from "./pages/SystemError";
+import UserError from "./pages/UserError";
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
           <Route path="/single" element={<DisplaySingleScreen />} />
           <Route path="/update" element={<UpdateScreen />} />
           <Route path="/delete" element={<DeleteScreen />} />
+          <Route path="/usererror" element={<UserError />} />
+          <Route path="/systemerror" element={<SystemError />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Route>
       </Routes>
