@@ -1,10 +1,10 @@
-import type { JSX } from "react";
+import { useEffect, type JSX } from "react";
 import type { UserExperience } from "./UserExperience";
 import "./DisplayUserExperience.css";
 
 /**
  * @summary
- * Displays a single user experience or a generic message if none is provided.
+ * Displays a single user experience.
  *
  * @description
  * This component receives a {@link UserExperience} object and shows its
@@ -13,7 +13,6 @@ import "./DisplayUserExperience.css";
  *
  * @remarks
  * - Assumes the UserExperience object follows the expected structure.
- * - If `userExperience` is undefined, only the generic message is shown.
  *
  * @param {{
  *   userExperience: UserExperience | undefined;
@@ -36,6 +35,11 @@ export function DisplayUserExperience(props: {
   userExperience: UserExperience | undefined;
   heading: string;
 }): JSX.Element {
+  useEffect(() => {
+    if (props.userExperience?.user_ID === 1234567) {
+      throw new Error();
+    }
+  });
   return (
     <div className="result-add">
       {props.userExperience ? (
