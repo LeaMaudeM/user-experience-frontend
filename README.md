@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# User Experience Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+*Part of the **Active Portfolio** project.*
 
-Currently, two official plugins are available:
+## Project Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This is the frontend of **Active Portfolio**, a web app for keeping track of your professional experience in one place. It's for students and job seekers who want an easy way to record what they've done and what they're good at, so it's ready when they need it for a resume or an interview.
 
-## React Compiler
+Each entry holds a short description and your years of experience, plus optional lists of your **technical skills**, **soft skills**, **awards** and **hobbies**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+With this frontend you can:
 
-## Expanding the ESLint configuration
+- **Add** a new experience entry
+- **See all** your entries at once, or **look up a single one** by its ID
+- **Update** an entry's description
+- **Delete** an entry
+- Get **clear error pages**: one for mistakes on the user's side (like an ID that doesn't exist) and one for server problems
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Context
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+This was a solo assignment at John Abbott College (April 2026). This repository is the frontend piece of Active Portfolio. The experience entries are stored by Active Portfolio's REST API, which lives separately, and this app sends all its requests to it.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Purpose
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The goal was to build a complete React frontend for an existing API, with:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- Full **CRUD** (create, read, update, delete) through `fetch` calls
+- **Routing** between pages
+- **Error handling** at every level: user errors, server errors, and an error boundary so one broken component doesn't crash the whole app
+- Code split into small, reusable **components**
+- **Documentation** generated from the code
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## How it's built
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **React + TypeScript**, built with **Vite**
+- **React Router** for the pages (`/add`, `/all`, `/single`, `/update`, `/delete`, plus the error pages)
+- **React-Bootstrap** for the forms and alerts
+- An **ErrorBoundary** component, and separate **UserError** and **SystemError** pages
+- **TypeDoc** documentation generated from JSDoc comments (in the `docs/` folder)
+- **ESLint** for code quality
